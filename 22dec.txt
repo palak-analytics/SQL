@@ -1,0 +1,32 @@
+use employee;
+select * from employee;
+-- Display the total salary of employees department-wise using GROUP BY
+select department,sum(salary) from employee group by department;
+-- Count the number of employees in each department using GROUP BY and COUNT()
+select department,count(department) from employee group by department;
+-- Find the average salary of employees in each department using GROUP BY and AVG()
+select department, avg(salary) from employee group by department;
+-- Display department-wise maximum and minimum salaries using MAX() and MIN()
+select  department,min(salary),max(salary) from employee group by department;
+-- Display all employee records in ascending order of their JoiningDate
+select * from employee order by date_of_birth asc;
+-- Display employee records in descending order of Salary. 
+select * from employee order by date_of_birth desc;
+-- Extract the year from the JoiningDate of every employee using YEAR()
+select date_of_birth,year(date_of_birth) from employee;
+-- Extract the month from the JoiningDate using MONTH().
+select date_of_birth,month(date_of_birth) from employee;
+-- Display the current date using CURDATE()
+select date_of_birth,curdate() from employee;
+-- Calculate the number of days each employee has worked in the company using DATEDIFF() and the current date.
+select name, datediff(date_of_birth,acurdate()) from employee;
+-- Display employee salaries rounded down to the nearest whole number using FLOOR().
+select salary,floor(salary) from employee;
+-- Display employee salaries rounded up to the nearest whole number using CEIL().
+select salary,ceil(salary) from employee;
+-- Display all employees whose Bonus value is NULL using IS NULL
+select * from employee where salary is null;
+-- Display all employees whose Bonus value is not NULL using IS NOT NULL
+select * from employee where salary is not null;
+-- Display department-wise total salary in descending order of total salary using GROUP BY and ORDER BY
+select department , sum(salary)as total_salary from employee group by department  order by total_salary desc;y
