@@ -1,0 +1,84 @@
+use companyy;
+select * from employee;
+select * from addresses;
+--  Display employee names and salaries. Use CASE to categorize employees:
+-- - Salary above 50000 = High Salary
+-- - Salary between 30000 and 50000 = Medium Salary
+-- - Salary below 30000 = Low Salary
+select name,salary,
+case
+when salary > 50000 then "high salary"
+when salary between 30000 and 50000 then "Medium salary"
+when salary < 30000 then "low salary"
+end as salary_level
+from employee;
+-- Display employee names and ages. Use CASE to classify:
+-- - Age below 25 = Young
+-- - Age between 25 and 40 = Adult
+-- - Age above 40 = Senior
+select name, year(date_of_birth) ,
+case
+when year(date_of_birth) < 1995 then "senior"
+when year(date_of_birth) > 1996 then "senior most"
+end as age_group
+from employee;
+
+-- Use CASE to assign a bonus category:
+-- - Salary above 60000 = 20% Bonus
+-- - Salary between 40000 and 60000 = 10% Bonus
+-- - Salary below 40000 = 5% Bonus
+select name,salary,
+case
+when salary > 60000 then salary*0.20
+when salary between 40000 and 60000 then salary*0.10
+when salary > 40000 then salary*0.05
+end as salary_bonus
+from employee ;
+
+-- Display employee names and departments. Use CASE to assign department labels:
+-- - IT = Technology
+-- - HR = Human Resources
+-- - Sales = Sales Team
+-- - All other departments = Other Department
+select name,department,
+case
+when department = "IT" then "Information Technology"
+when department = "HR"  then "Human Resource"
+when department = "sales" then "Sales Team"
+end as updated_department
+from employee ;
+-- Use CASE to display employee performance categories based on salary:
+-- - Salary above 70000 = Excellent
+-- - Salary between 40000 and 70000 = Good
+-- - Salary below 40000 = Average
+select name,salary,
+case
+when salary > 70000 then "Excellent"
+when salary between 50000 and 70000 then "Good"
+when salary < 50000 then "Average"
+end as salary_level
+from employee;
+-- Create a CTE named HighSalary to display employees earning more than 50000
+with highsalary as (
+select *
+from employee where salary > 50000) 
+select *
+from highsalary;
+-- Create a CTE named ITEmployees to display employees working in the IT department.
+with ITEmployee as (
+select *
+from employee where department = "IT")
+select *
+from ITEmployee;
+-- Create a CTE named DepartmentSalary to calculate the total salary of each department
+with departmentsalary as(
+select department,sum(salary) as Total_salary from employee group by department)
+select * from departmentsalary;
+-- Create a CTE named YoungEmployees to display employees whose age is below 30. Display their names, ages, and departments.
+with emp_sal as (
+select * from employee where salary < 50000)
+select * from emp_sal;
+-- Create a CTE named TopEmployees to find the top 5 highest-paid employees using ORDER BY and LIMIT
+with topemp as ( 
+select* from employee order by salary desc limit 5)
+select * from topemp; 
