@@ -1,0 +1,83 @@
+use companyy;
+SELECT 
+    *
+FROM
+    employee;
+SELECT 
+    *
+FROM
+    addresses;
+-- Display student names along with their course names using INNER JOIN
+SELECT 
+    employee.name, employee.department, addresses.city
+FROM
+    employee
+        JOIN
+    addresses ON employee.id = addresses.user_id;
+-- Display StudentID, StudentName, CourseName, and Fees using INNER JOIN.
+SELECT 
+    employee.id,
+    employee.name,
+    employee.department,
+    addresses.street
+FROM
+    employee
+        INNER JOIN
+    addresses ON employee.id = addresses.user_id;
+-- Display all students along with their course names using LEFT JOIN
+SELECT 
+    employee.name,
+    employee.email,
+    employee.department,
+    addresses.street,
+    addresses.pincode
+FROM
+    employee
+        LEFT JOIN
+    addresses ON employee.id = addresses.user_id;
+-- Display all students, including those who have not selected any course, using LEFT JOIN.
+SELECT 
+    employee.id, employee.name, addresses.city
+FROM
+    employee
+        LEFT JOIN
+    addresses ON employee.id = addresses.user_id;
+-- Display all courses along with the student names using RIGHT JOIN.
+SELECT 
+    employee.name, employee.department, addresses.pincode
+FROM
+    employee
+        RIGHT JOIN
+    addresses ON employee.id = addresses.user_id;
+-- Display all courses, including courses that have no students enrolled, using RIGHT JOIN
+SELECT 
+    employee.id, employee.department, addresses.state
+FROM
+    employee
+        RIGHT JOIN
+    addresses ON employee.id = addresses.user_id;
+-- Find students who have not enrolled in any course using LEFT JOIN and IS NULL.
+SELECT 
+    employee.id, employee.name
+FROM
+    employee
+        LEFT JOIN
+    addresses ON employee.id = addresses.user_id
+WHERE
+    employee.department IS NULL;
+-- Find courses that have no students enrolled using RIGHT JOIN and IS NULL
+SELECT 
+    employee.id, employee.name
+FROM
+    employee
+        right join 
+    addresses ON employee.id = addresses.user_id
+WHERE
+    employee.department IS NULL;
+-- Display student names, course names, and fees for all matching records using INNER JOIN
+SELECT 
+    *
+FROM
+    employee
+        join 
+    addresses ON employee.id = addresses.user_id;
